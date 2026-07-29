@@ -62,7 +62,7 @@
         animation: floatParticle 7s infinite ease-in-out;
       }
 
-      /* Rapid Beep Alert Pulse Animation */
+      /* Rapid Green Beep Alert Pulse Animation */
       @keyframes rapidBeep {
         0%,
         100% {
@@ -79,6 +79,25 @@
       .group:hover .animate-beep-rapid {
         animation: rapidBeep 0.25s infinite ease-in-out;
         background-color: #10b981 !important;
+      }
+
+      /* Rapid Red Beep Alert Pulse Animation for Lock Displays */
+      @keyframes rapidBeepRed {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.8;
+          box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+        }
+        50% {
+          transform: scale(1.35);
+          opacity: 1;
+          box-shadow: 0 0 10px 4px rgba(239, 68, 68, 0.9);
+        }
+      }
+      .animate-beep-red {
+        animation: rapidBeepRed 0.25s infinite ease-in-out;
+        background-color: #ef4444 !important;
       }
 
       /* Continuous Blue Pulse for Shuffler Active Status */
@@ -274,7 +293,7 @@
             class="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600"
           >
             <a
-              href="https://github.com"
+              href="https://github.com/TumeloMahloane-Cyber"
               target="_blank"
               class="flex items-center gap-2.5 p-2 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-900 hover:text-white hover:border-slate-900 transition duration-300"
             >
@@ -761,8 +780,11 @@
         id="project-grid-wrapper"
         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
       >
+        <!-- Accessible Project 1: B-Tech Game Development -->
         <a
-          href="#view-btech-game"
+          href="https://github.com/TumeloMahloane-Cyber/B-TECH-GAME.git"
+          target="_blank"
+          rel="noopener noreferrer"
           id="card-btech"
           class="project-interactive-card project-card-transition bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between group hover:border-slate-900 hover:shadow-xl transform hover:-translate-y-1 block cursor-pointer"
           data-aos="zoom-in"
@@ -816,8 +838,11 @@
           </div>
         </a>
 
+        <!-- Accessible Project 2: Networking Topologies -->
         <a
-          href="#view-networking-topology"
+          href="https://github.com/TumeloMahloane-Cyber/Enterprise-Network-Infrastructure-Design-Simulation"
+          target="_blank"
+          rel="noopener noreferrer"
           id="card-networking"
           class="project-interactive-card project-card-transition bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between group hover:border-slate-900 hover:shadow-xl transform hover:-translate-y-1 block cursor-pointer"
           data-aos="zoom-in"
@@ -872,10 +897,11 @@
           </div>
         </a>
 
-        <a
-          href="#view-tutoring-framework"
+        <!-- Inaccessible Project 1: Tutoring Admin Stack -->
+        <div
           id="card-tutoring"
-          class="project-interactive-card project-card-transition bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between group hover:border-slate-900 hover:shadow-xl transform hover:-translate-y-1 block cursor-pointer"
+          title="Still in progress"
+          class="project-interactive-card project-card-transition bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between group hover:border-amber-400 hover:shadow-md cursor-not-allowed opacity-80"
           data-aos="zoom-in"
           data-aos-delay="100"
         >
@@ -883,11 +909,15 @@
             <div
               class="relative w-full aspect-[4/3] bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#451a03] rounded-xl overflow-hidden shadow-sm flex flex-col justify-between p-3 font-mono-tech text-[9px] text-amber-400 border border-amber-900/30"
             >
-              <div class="flex justify-between items-center opacity-40">
+              <div class="flex justify-between items-center opacity-80">
                 <span>[RELATION_DB]</span>
-                <i
-                  class="fas fa-server text-xs group-hover:translate-y-[-2px] transition"
-                ></i>
+                <!-- Beeping Red Light Indicator for Lock -->
+                <div class="flex items-center gap-1.5">
+                  <span
+                    class="w-2 h-2 rounded-full bg-red-500 animate-beep-red inline-block"
+                  ></span>
+                  <i class="fas fa-lock text-xs text-red-400"></i>
+                </div>
               </div>
               <div
                 class="text-center text-xs tracking-wider text-amber-100/90 uppercase font-bold py-2"
@@ -896,9 +926,9 @@
               </div>
               <div class="flex justify-between items-center opacity-40">
                 <span>3NF_SCHEMA</span>
-                <span
-                  >SYS <i class="fas fa-external-link-alt text-[8px]"></i
-                ></span>
+                <span class="text-[8px] font-bold uppercase text-amber-300"
+                  >In Progress</span
+                >
               </div>
             </div>
             <div class="space-y-1.5">
@@ -909,9 +939,7 @@
                   Systems Design
                 </span>
               </div>
-              <h4
-                class="font-bold text-slate-900 text-sm group-hover:text-slate-950 transition"
-              >
+              <h4 class="font-bold text-slate-900 text-sm">
                 Tutoring Admin Stack
               </h4>
               <p class="text-[11px] text-slate-500 leading-relaxed font-normal">
@@ -924,14 +952,15 @@
             class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-[9px] text-slate-400 font-mono-tech"
           >
             <span>UML Model</span>
-            <span class="text-slate-900 font-bold">Systems Analysis</span>
+            <span class="text-amber-600 font-bold">Still in progress</span>
           </div>
-        </a>
+        </div>
 
-        <a
-          href="#view-website-project"
+        <!-- Inaccessible Project 2: Website Project -->
+        <div
           id="card-website"
-          class="project-interactive-card project-card-transition bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between group hover:border-slate-900 hover:shadow-xl transform hover:-translate-y-1 block cursor-pointer"
+          title="Still in progress"
+          class="project-interactive-card project-card-transition bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between group hover:border-indigo-400 hover:shadow-md cursor-not-allowed opacity-80"
           data-aos="zoom-in"
           data-aos-delay="150"
         >
@@ -939,11 +968,15 @@
             <div
               class="relative w-full aspect-[4/3] bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#4338ca] rounded-xl overflow-hidden shadow-sm flex flex-col justify-between p-3 font-mono-tech text-[9px] text-indigo-400 border border-indigo-900/30"
             >
-              <div class="flex justify-between items-center opacity-40">
+              <div class="flex justify-between items-center opacity-80">
                 <span>[HTTP_RENDER]</span>
-                <i
-                  class="fas fa-code text-xs group-hover:scale-105 transition"
-                ></i>
+                <!-- Beeping Red Light Indicator for Lock -->
+                <div class="flex items-center gap-1.5">
+                  <span
+                    class="w-2 h-2 rounded-full bg-red-500 animate-beep-red inline-block"
+                  ></span>
+                  <i class="fas fa-lock text-xs text-red-400"></i>
+                </div>
               </div>
               <div
                 class="text-center text-xs tracking-wider text-indigo-100/90 uppercase font-bold py-2"
@@ -952,9 +985,9 @@
               </div>
               <div class="flex justify-between items-center opacity-40">
                 <span>DOM_TREE</span>
-                <span
-                  >OPEN <i class="fas fa-external-link-alt text-[8px]"></i
-                ></span>
+                <span class="text-[8px] font-bold uppercase text-indigo-300"
+                  >In Progress</span
+                >
               </div>
             </div>
             <div class="space-y-1.5">
@@ -965,11 +998,7 @@
                   Web Engineering
                 </span>
               </div>
-              <h4
-                class="font-bold text-slate-900 text-sm group-hover:text-slate-950 transition"
-              >
-                Website Project
-              </h4>
+              <h4 class="font-bold text-slate-900 text-sm">Website Project</h4>
               <p class="text-[11px] text-slate-500 leading-relaxed font-normal">
                 Development of clean front-end application layers matching
                 modern design patterns.
@@ -980,9 +1009,9 @@
             class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-[9px] text-slate-400 font-mono-tech"
           >
             <span>Vanilla / Tail</span>
-            <span class="text-slate-900 font-bold">Web Interfaces</span>
+            <span class="text-indigo-600 font-bold">Still in progress</span>
           </div>
-        </a>
+        </div>
       </div>
     </section>
 
@@ -1162,7 +1191,7 @@
           </h4>
           <div class="flex gap-2">
             <a
-              href="https://github.com"
+              href="https://github.com/TumeloMahloane-Cyber"
               target="_blank"
               class="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-900 hover:text-white transition"
               ><i class="fab fa-github text-sm"></i
@@ -1249,9 +1278,9 @@
       }
 
       // Initialize default active cycle
-      shuffleIntervalId = setInterval(autoShuffleProjects, 6000);
+      shuffleIntervalId = setInterval(autoShuffleProjects, 9000);
 
-      // Toggle Engine Action with the requested Critical Red Light Beep feature
+      // Toggle Engine Action
       function togglePipelineEngine() {
         const controlBtn = document.getElementById("shuffler-control-btn");
         const dotIndicator = document.getElementById("shuffler-dot");
@@ -1271,7 +1300,7 @@
         } else {
           // Reactivate loop sequence
           isShuffleActive = true;
-          shuffleIntervalId = setInterval(autoShuffleProjects, 6000);
+          shuffleIntervalId = setInterval(autoShuffleProjects, 9000);
 
           // Fallback to blue/green runtime style mapping
           controlBtn.className =
@@ -1280,7 +1309,7 @@
             "w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse-blue";
           textLabel.innerText = "Auto-Shuffling Pipeline Active";
 
-          // Execute quick immediate shuffle step to register response feel
+          // Execute quick immediate shuffle step
           autoShuffleProjects();
         }
       }
